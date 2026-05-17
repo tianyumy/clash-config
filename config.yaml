@@ -1,30 +1,29 @@
-port: 7890
-socks-port: 7891
+mixed-port: 7890
 allow-lan: false
-mode: rule
+mode: global
 log-level: info
 
 proxies:
-  - name: SG-Reality
+  - name: Tokyo-Reality
     type: vless
-    server: 149.28.147.224
+    server: 45.63.127.237
     port: 443
-    uuid: 5c13ec03-bd96-4192-a7b2-aa7330de5aff
+    uuid: 2e177ccf-5aee-4c22-884a-4d28cd8369e6
     network: tcp
     tls: true
     udp: true
+    servername: www.microsoft.com
     flow: xtls-rprx-vision
-    servername: www.cloudflare.com
     reality-opts:
-      public-key: nkTs0hh_e0zqvWCIDzIMzBF8HPUaMvK_VLfG4YxFO20
-      short-id: 6ba85179e30d4fc2
+      public-key: uEAkw8LwA2TR7cRBPqwZDerBEdeLC7H4GMCkmMmijAc
+      short-id: dda47477a85ce25a
     client-fingerprint: chrome
 
 proxy-groups:
-  - name: Proxy
+  - name: PROXY
     type: select
     proxies:
-      - SG-Reality
+      - Tokyo-Reality
 
 rules:
-  - MATCH,Proxy
+  - MATCH,PROXY
