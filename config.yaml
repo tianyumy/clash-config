@@ -1,0 +1,30 @@
+port: 7890
+socks-port: 7891
+allow-lan: false
+mode: rule
+log-level: info
+
+proxies:
+  - name: SG-Reality
+    type: vless
+    server: 149.28.147.224
+    port: 443
+    uuid: 5c13ec03-bd96-4192-a7b2-aa7330de5aff
+    network: tcp
+    tls: true
+    udp: true
+    flow: xtls-rprx-vision
+    servername: www.cloudflare.com
+    reality-opts:
+      public-key: nkTs0hh_e0zqvWCIDzIMzBF8HPUaMvK_VLfG4YxFO20
+      short-id: 6ba85179e30d4fc2
+    client-fingerprint: chrome
+
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - SG-Reality
+
+rules:
+  - MATCH,Proxy
